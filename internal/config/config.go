@@ -11,7 +11,7 @@ type Config struct {
 }
 
 func NewConfig() Config {
-	envBaseUrl := os.Getenv("BASE_URL")
+	envBaseURL := os.Getenv("BASE_URL")
 	envServAddr := os.Getenv("SERVER_ADDRESS")
 
 	if envServAddr == "" {
@@ -28,6 +28,6 @@ func NewConfig() Config {
 
 	return Config{
 		ServerAddress: envServAddr,
-		BaseURL:       envBaseUrl,
+		BaseURL:       envBaseURL,
 	}
 }
