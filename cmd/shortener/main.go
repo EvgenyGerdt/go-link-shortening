@@ -38,6 +38,7 @@ func main() {
 	router.POST("/", h.ShortenURL)
 	router.GET("/:id", h.ResolveURL)
 	router.GET("/", h.ResolveURL)
+	router.POST("/api/shorten", h.ShortenURLJSON)
 
 	if err := router.Run(cfg.ServerAddress); err != nil {
 		log.Fatal(err)
