@@ -1,6 +1,9 @@
 package config
 
-import "flag"
+import (
+	"flag"
+	"os"
+)
 
 type Config struct {
 	ServerAddress string
@@ -8,13 +11,23 @@ type Config struct {
 }
 
 func NewConfig() Config {
-	serverAddress := flag.String("a", ":8080", "Server address")
-	baseURL := flag.String("b", "http://localhost:8080", "Base URL")
+	envBaseURL := os.Getenv("BASE_URL")
+	envServAddr := os.Getenv("SERVER_ADDRESS")
 
-	flag.Parse()
+	if envServAddr == "" {
+		serverAddress := flag.String("a", ":8080", "Server address")
+		baseURL := flag.String("b", "http://localhost:8080", "Base URL")
+
+		flag.Parse()
+
+		return Config{
+			ServerAddress: *serverAddress,
+			BaseURL:       *baseURL,
+		}
+	}
 
 	return Config{
-		ServerAddress: *serverAddress,
-		BaseURL:       *baseURL,
+		ServerAddress: envServAddr,
+		BaseURL:       envBaseURL,
 	}
 }
