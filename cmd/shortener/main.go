@@ -1,8 +1,6 @@
 package main
 
 import (
-	"log"
-
 	"github.com/EvgenyGerdt/go-link-shortening.git/internal/config"
 	"github.com/EvgenyGerdt/go-link-shortening.git/internal/handler"
 	"github.com/EvgenyGerdt/go-link-shortening.git/internal/middleware"
@@ -27,7 +25,10 @@ func main() {
 	sugar := logger.Sugar()
 
 	// Repositories
-	linkRepo := repository.NewLinkRepository()
+	linkRepo, err := repository.NewLinkRepository(cfg.FileStoragePath)
+	if err != nil {
+		sugar.Fatal(err)
+	}
 	// Services
 	shortenerService := service.NewShortener(linkRepo)
 	// Handlers
@@ -42,6 +43,6 @@ func main() {
 	router.POST("/api/shorten", h.ShortenURLJSON)
 
 	if err := router.Run(cfg.ServerAddress); err != nil {
-		log.Fatal(err)
+		sugar.Fatal(err)
 	}
 }
