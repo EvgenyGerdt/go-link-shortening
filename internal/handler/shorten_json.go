@@ -1,6 +1,7 @@
 package handler
 
 import (
+	"encoding/json"
 	"fmt"
 	"net/http"
 	"net/url"
@@ -12,7 +13,7 @@ import (
 func (h *Handler) ShortenURLJSON(c *gin.Context) {
 	var req model.ShortenRequest
 
-	if err := c.ShouldBindJSON(&req); err != nil {
+	if err := json.NewDecoder(c.Request.Body).Decode(&req); err != nil {
 		c.Status(http.StatusBadRequest)
 		return
 	}
@@ -34,7 +35,6 @@ func (h *Handler) ShortenURLJSON(c *gin.Context) {
 	}
 
 	id, err := h.service.ShortenURL(link.String())
-
 	if err != nil {
 		c.Status(http.StatusBadRequest)
 		return
