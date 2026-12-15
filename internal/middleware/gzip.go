@@ -45,8 +45,7 @@ func GzipMiddleware() gin.HandlerFunc {
 		c.Next()
 
 		if writer.gz != nil {
-			if err := writer.gz.Close(); err != nil {
-			}
+			writer.gz.Close()
 		}
 	}
 }
