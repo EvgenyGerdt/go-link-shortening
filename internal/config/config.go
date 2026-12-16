@@ -20,15 +20,15 @@ func NewConfig() Config {
 
 	flags.Parse(os.Args[1:])
 
-	if value := os.Getenv("SERVER_ADDRESS"); value != "" {
+	if value, exists := os.LookupEnv("SERVER_ADDRESS"); exists {
 		*serverAddress = value
 	}
 
-	if value := os.Getenv("BASE_URL"); value != "" {
+	if value, exists := os.LookupEnv("BASE_URL"); exists {
 		*baseURL = value
 	}
 
-	if value := os.Getenv("FILE_STORAGE_PATH"); value != "" {
+	if value, exists := os.LookupEnv("FILE_STORAGE_PATH"); exists {
 		*fileStoragePath = value
 	}
 

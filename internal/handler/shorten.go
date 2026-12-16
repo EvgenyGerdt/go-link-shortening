@@ -4,7 +4,6 @@ import (
 	"fmt"
 	"io"
 	"net/http"
-	"net/url"
 
 	"github.com/gin-gonic/gin"
 )
@@ -17,24 +16,14 @@ func (h *Handler) ShortenURL(c *gin.Context) {
 		return
 	}
 
-	link, err := url.Parse(string(linkStr))
+	link, err := h.ValidateURL(string(linkStr))
 
 	if err != nil {
 		c.Status(http.StatusBadRequest)
 		return
 	}
 
-	if link.Scheme != "http" && link.Scheme != "https" {
-		c.Status(http.StatusBadRequest)
-		return
-	}
-
-	if link.Hostname() == "" {
-		c.Status(http.StatusBadRequest)
-		return
-	}
-
-	id, err := h.service.ShortenURL(string(linkStr))
+	id, err := h.service.ShortenURL(link)
 
 	if err != nil {
 		c.Status(http.StatusBadRequest)

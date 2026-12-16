@@ -6,16 +6,16 @@ import (
 	"github.com/EvgenyGerdt/go-link-shortening.git/internal/repository"
 )
 
-type LinkRepository interface {
+type URLRepository interface {
 	Create(id, url string) error
 	GetByID(id string) (string, error)
 }
 
 type Shortener struct {
-	repo LinkRepository
+	repo URLRepository
 }
 
-func NewShortener(repo LinkRepository) *Shortener {
+func NewShortener(repo URLRepository) *Shortener {
 	return &Shortener{
 		repo: repo,
 	}

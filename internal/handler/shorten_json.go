@@ -4,7 +4,6 @@ import (
 	"encoding/json"
 	"fmt"
 	"net/http"
-	"net/url"
 
 	"github.com/EvgenyGerdt/go-link-shortening.git/internal/model"
 	"github.com/gin-gonic/gin"
@@ -13,28 +12,21 @@ import (
 func (h *Handler) ShortenURLJSON(c *gin.Context) {
 	var req model.ShortenRequest
 
+	c.Request.Body = http.MaxBytesReader(c.Writer, c.Request.Body, 2000)
+
 	if err := json.NewDecoder(c.Request.Body).Decode(&req); err != nil {
 		c.Status(http.StatusBadRequest)
 		return
 	}
 
-	link, err := url.Parse(req.URL)
+	link, err := h.ValidateURL(req.URL)
+
 	if err != nil {
 		c.Status(http.StatusBadRequest)
 		return
 	}
 
-	if link.Scheme != "http" && link.Scheme != "https" {
-		c.Status(http.StatusBadRequest)
-		return
-	}
-
-	if link.Hostname() == "" {
-		c.Status(http.StatusBadRequest)
-		return
-	}
-
-	id, err := h.service.ShortenURL(link.String())
+	id, err := h.service.ShortenURL(link)
 	if err != nil {
 		c.Status(http.StatusBadRequest)
 		return
@@ -43,6 +35,5 @@ func (h *Handler) ShortenURLJSON(c *gin.Context) {
 	var res model.ShortenResponse
 	res.Result = fmt.Sprintf("%s/%s", h.baseURL, id)
 
-	c.Header("Content-Type", "application/json; charset=utf-8")
 	c.JSON(http.StatusCreated, res)
 }

@@ -129,15 +129,12 @@ func TestShortenURLJSON(t *testing.T) {
 			if tt.expectedStatus == http.StatusCreated {
 				var response model.ShortenResponse
 
-				if err := recorder.Result().Body.Close(); err != nil {
-					t.Fatal(err)
-				}
-
 				if err := json.Unmarshal(
 					recorder.Body.Bytes(),
 					&response,
 				); err != nil {
-					t.Fatalf("failed to decode response: %v", err)
+					t.Errorf("error unmarshalling response body: %v", err)
+					return
 				}
 
 				if response.Result != tt.expectedResult {

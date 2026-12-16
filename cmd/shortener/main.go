@@ -1,6 +1,8 @@
 package main
 
 import (
+	"log"
+
 	"github.com/EvgenyGerdt/go-link-shortening.git/internal/config"
 	"github.com/EvgenyGerdt/go-link-shortening.git/internal/handler"
 	"github.com/EvgenyGerdt/go-link-shortening.git/internal/middleware"
@@ -12,12 +14,12 @@ import (
 
 func main() {
 	cfg := config.NewConfig()
-	router := gin.Default()
+	router := gin.New()
 
 	logger, err := zap.NewDevelopment()
 
 	if err != nil {
-		panic(err)
+		log.Fatalf("can't initialize zap logger: %v", err)
 	}
 
 	defer logger.Sync()
@@ -25,12 +27,12 @@ func main() {
 	sugar := logger.Sugar()
 
 	// Repositories
-	linkRepo, err := repository.NewLinkRepository(cfg.FileStoragePath)
+	fileRepo, err := repository.NewFileRepository(cfg.FileStoragePath)
 	if err != nil {
 		sugar.Fatal(err)
 	}
 	// Services
-	shortenerService := service.NewShortener(linkRepo)
+	shortenerService := service.NewShortener(fileRepo)
 	// Handlers
 	h := handler.NewHandler(shortenerService, cfg.BaseURL)
 
