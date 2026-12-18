@@ -19,7 +19,7 @@ func (h *Handler) ShortenURLJSON(c *gin.Context) {
 		return
 	}
 
-	link, err := h.ValidateURL(req.URL)
+	link, err := validateURL(req.URL)
 
 	if err != nil {
 		c.Status(http.StatusBadRequest)
@@ -28,7 +28,7 @@ func (h *Handler) ShortenURLJSON(c *gin.Context) {
 
 	id, err := h.service.ShortenURL(link)
 	if err != nil {
-		c.Status(http.StatusBadRequest)
+		c.Status(http.StatusInternalServerError)
 		return
 	}
 

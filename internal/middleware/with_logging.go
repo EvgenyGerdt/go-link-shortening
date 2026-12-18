@@ -15,17 +15,16 @@ func WithLogging(logger *zap.SugaredLogger) gin.HandlerFunc {
 
 		c.Next()
 
-		end := time.Now()
-		latency := end.Sub(start)
+		latency := time.Since(start)
 		statusCode := c.Writer.Status()
-		requestSize := c.Writer.Size()
+		responseSize := max(0, c.Writer.Size())
 
-		logger.Infow("Request info: ",
+		logger.Infow("Request info",
 			"url", url,
 			"method", method,
 			"statusCode", statusCode,
 			"latency", latency,
-			"size", requestSize,
+			"response_size", responseSize,
 		)
 	}
 }

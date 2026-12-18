@@ -5,7 +5,7 @@ import (
 	"net/url"
 )
 
-func (h *Handler) ValidateURL(value string) (string, error) {
+func validateURL(value string) (string, error) {
 	link, err := url.Parse(value)
 
 	if err != nil {

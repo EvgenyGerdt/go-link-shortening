@@ -9,6 +9,8 @@ import (
 )
 
 func (h *Handler) ShortenURL(c *gin.Context) {
+	c.Request.Body = http.MaxBytesReader(c.Writer, c.Request.Body, 2000)
+
 	linkStr, err := io.ReadAll(c.Request.Body)
 
 	if err != nil {
@@ -16,7 +18,7 @@ func (h *Handler) ShortenURL(c *gin.Context) {
 		return
 	}
 
-	link, err := h.ValidateURL(string(linkStr))
+	link, err := validateURL(string(linkStr))
 
 	if err != nil {
 		c.Status(http.StatusBadRequest)

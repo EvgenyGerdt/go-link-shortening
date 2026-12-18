@@ -54,7 +54,7 @@ func TestShortenURLJSON(t *testing.T) {
 			name:            "service error",
 			body:            `{"url":"https://example.com"}`,
 			serviceErr:      errors.New("service error"),
-			expectedStatus:  http.StatusBadRequest,
+			expectedStatus:  http.StatusInternalServerError,
 			expectedURL:     "https://example.com",
 			wantServiceCall: true,
 		},
