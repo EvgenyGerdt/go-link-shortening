@@ -30,6 +30,7 @@ func (r *LinkRepository) Create(id, url string) error {
 	}
 
 	r.links[id] = url
+
 	return nil
 }
 
@@ -43,4 +44,11 @@ func (r *LinkRepository) GetByID(id string) (string, error) {
 	}
 
 	return url, nil
+}
+
+func (r *LinkRepository) delete(id string) {
+	r.mu.Lock()
+	defer r.mu.Unlock()
+
+	delete(r.links, id)
 }
