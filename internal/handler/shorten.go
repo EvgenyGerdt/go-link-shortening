@@ -9,7 +9,7 @@ import (
 )
 
 func (h *Handler) ShortenURL(c *gin.Context) {
-	c.Request.Body = http.MaxBytesReader(c.Writer, c.Request.Body, 2000)
+	c.Request.Body = http.MaxBytesReader(c.Writer, c.Request.Body, maxRequestBodySize)
 
 	linkStr, err := io.ReadAll(c.Request.Body)
 
@@ -26,9 +26,8 @@ func (h *Handler) ShortenURL(c *gin.Context) {
 	}
 
 	id, err := h.service.ShortenURL(link)
-
 	if err != nil {
-		c.Status(http.StatusBadRequest)
+		c.Status(http.StatusInternalServerError)
 		return
 	}
 

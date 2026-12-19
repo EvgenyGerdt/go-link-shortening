@@ -37,9 +37,7 @@ func main() {
 	h := handler.NewHandler(shortenerService, cfg.BaseURL)
 
 	router.Use(middleware.WithLogging(sugar))
-
-	gin.Recovery()
-
+	router.Use(gin.Recovery())
 	router.Use(middleware.GzipMiddleware())
 
 	router.POST("/", h.ShortenURL)

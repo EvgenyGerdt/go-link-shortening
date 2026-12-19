@@ -12,7 +12,7 @@ import (
 func (h *Handler) ShortenURLJSON(c *gin.Context) {
 	var req model.ShortenRequest
 
-	c.Request.Body = http.MaxBytesReader(c.Writer, c.Request.Body, 2000)
+	c.Request.Body = http.MaxBytesReader(c.Writer, c.Request.Body, maxRequestBodySize)
 
 	if err := json.NewDecoder(c.Request.Body).Decode(&req); err != nil {
 		c.Status(http.StatusBadRequest)

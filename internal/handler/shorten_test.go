@@ -54,7 +54,7 @@ func TestHandler_ShortenURL(t *testing.T) {
 			shortenURL: func(url string) (string, error) {
 				return "", errors.New("service error")
 			},
-			expectedStatusCode: http.StatusBadRequest,
+			expectedStatusCode: http.StatusInternalServerError,
 			serviceCalled:      true,
 		},
 		{
